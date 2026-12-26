@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ☁️ CloudWise — Intelligent Cloud Cost Optimization & Auto Scaling Advisor
 
 > Compare multi-cloud costs, simulate auto scaling, and get transparent service/deployment-model recommendations — in one professional SaaS dashboard.
@@ -253,3 +254,7 @@ All prices are **configurable estimates** for education — verify against offic
 ## 📄 License
 
 MIT — see [LICENSE](LICENSE).
+=======
+# Cloud-computing-project-
+cloud computing project 
+>>>>>>> f72382b96f810bf536f82d4313823c32f78a3620
