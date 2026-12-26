@@ -1,0 +1,38 @@
+version: "3.9"
+
+# CloudWise full stack: Next.js app + PostgreSQL 16 (schema auto-applied, demo data auto-seeded)
+#   docker compose up --build   →  http://localhost:3000
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cloudwise
+      POSTGRES_PASSWORD: cloudwise
+      POSTGRES_DB: cloudwise
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cloudwise -d cloudwise"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://cloudwise:cloudwise@db:5432/cloudwise
+      SEED_ON_START: "true"
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:
